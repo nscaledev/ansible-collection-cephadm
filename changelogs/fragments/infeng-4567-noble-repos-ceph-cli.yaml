@@ -1,0 +1,6 @@
+---
+minor_changes:
+  - Use the official download.ceph.com APT repository on Ubuntu Noble for Tentacle and later releases. ``cephadm_custom_repos`` stays true on Noble for Quincy, Reef and Squid, which have no Noble packages upstream.
+  - Enable ``cephadm_install_ceph_cli`` by default.
+bugfixes:
+  - Install the ``ceph-common`` package for ``cephadm_install_ceph_cli`` instead of the ``ceph`` metapackage, which pulled in host daemon packages. The package is installed idempotently on all ``mons`` hosts, not only on the bootstrap host during a new bootstrap.

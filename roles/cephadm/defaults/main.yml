@@ -10,7 +10,12 @@ cephadm_recreate: false
 # is Ubuntu Noble.
 # This is because Ceph images for Noble are coming from Ubuntu repository
 # https://packages.ubuntu.com/noble-updates/cephadm
-cephadm_custom_repos: "{{ ansible_facts.distribution_release == 'noble' }}"
+# NOTE(INFENG-4567): download.ceph.com publishes Noble packages from Tentacle,
+# but not for Quincy, Reef or Squid. Use the official repository on Noble for
+# Tentacle and later releases, and the Ubuntu repository for older releases.
+cephadm_custom_repos: >-
+  {{ ansible_facts.distribution_release == 'noble'
+     and cephadm_ceph_release in ['quincy', 'reef', 'squid'] }}
 cephadm_package_update: false
 # Images
 cephadm_image: ""
@@ -26,7 +31,7 @@ cephadm_enable_dashboard: false
 cephadm_enable_firewalld: false
 cephadm_enable_monitoring: false
 cephadm_host_labels: []
-cephadm_install_ceph_cli: false
+cephadm_install_ceph_cli: true
 cephadm_ssh_public_key: "/etc/ceph/cephadm.pub"
 cephadm_ssh_private_key: "/etc/ceph/cephadm.id"
 cephadm_ssh_user: "{{ ansible_user }}"

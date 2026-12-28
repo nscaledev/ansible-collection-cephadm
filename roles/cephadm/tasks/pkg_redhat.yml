@@ -52,3 +52,14 @@
   become: true
   timeout: 60
   when: cephadm_install is failed
+
+- name: Install Ceph CLI package
+  dnf:
+    name: "ceph-common"
+    install_weak_deps: false
+    state: "{{ 'latest' if cephadm_package_update | bool else 'present' }}"
+    update_cache: true
+  become: true
+  when:
+    - cephadm_install_ceph_cli | bool
+    - inventory_hostname in groups['mons']

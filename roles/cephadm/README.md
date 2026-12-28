@@ -50,8 +50,8 @@ All Ceph hosts must be in the `ceph` group.
   * `cephadm_container_engine`: Whether to use docker_login or podman_login (default: docker)
   * `cephadm_fsid`: FSID to use for cluster (default: empty - cephadm will generate FSID)
   * `cephadm_recreate`: If existing cluster should be destroyed and recreated (default: false)
-  * `cephadm_custom_repos`: Boolean: disables configuring offical Ceph YUM/APT repositories - `cephadm_ceph_release` is ignored. Can serve as a workaround for a lack of supported OS distro + Ceph release combination upstream. (default: false)
-  * `cephadm_package_update`: If enabled - cephadm package will be updated to latest version (default: false)
+  * `cephadm_custom_repos`: Boolean: disables configuring offical Ceph YUM/APT repositories - `cephadm_ceph_release` is ignored. Can serve as a workaround for a lack of supported OS distro + Ceph release combination upstream. (default: true on Ubuntu Noble for quincy, reef and squid, which have no Noble packages on download.ceph.com; false otherwise)
+  * `cephadm_package_update`: If enabled - cephadm and ceph-common packages will be updated to latest version (default: false)
   * `cephadm_host_labels`: If set (list format) - those additional labels will be applied to host definitions (default: [] - empty list)
   * Bootstrap settings
     * `cephadm_bootstrap_host`: The host on which to bootstrap Ceph (default: `groups['mons'][0]`)
@@ -61,7 +61,7 @@ All Ceph hosts must be in the `ceph` group.
     * `cephadm_image`: If set - cephadm will use this image
     * `cephadm_haproxy_image`: If set - cephadm will use this image for HAProxy in the ingress service
     * `cephadm_keepalived_image`: If set - cephadm will use this image for Keepalived in the ingress service
-    * `cephadm_install_ceph_cli`: If enabled - ceph cli will be installed on the hosts (default: false)
+    * `cephadm_install_ceph_cli`: If enabled - the `ceph-common` package (ceph cli) will be installed on the hosts in the `mons` group. Follows `cephadm_package_update`. (default: true)
     * `cephadm_ssh_public_key`: Location where ssh public key used by cephadm will be saved (default: /etc/ceph/cephadm.pub)
     * `cephadm_ssh_private_key`: Location where ssh private key used by cephadm will be saved (default: /etc/ceph/cephadm.id)
     * `cephadm_ssh_user`: Pre-existing user name that should be used for bootstrapping the cluster. User must have passwordless sudo enabled. Since 1.4.0 (default: `ansible_user`)
