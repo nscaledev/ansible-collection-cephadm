@@ -52,3 +52,23 @@
   become: true
   timeout: 60
   when: cephadm_install is failed
+
+- name: Install Ceph CLI
+  when:
+    - cephadm_install_ceph_cli | bool
+    - inventory_hostname in groups['mons']
+  become: true
+  block:
+    # ceph-common from download.ceph.com depends on EPEL packages on EL9.
+    - name: Ensure EPEL repository is installed
+      dnf:
+        name: "epel-release"
+        state: present
+      when: not cephadm_custom_repos | bool
+
+    - name: Install Ceph CLI package
+      dnf:
+        name: "ceph-common"
+        install_weak_deps: false
+        state: "{{ 'latest' if cephadm_package_update | bool else 'present' }}"
+        update_cache: true

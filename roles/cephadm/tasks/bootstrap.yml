@@ -94,10 +94,3 @@
          ceph orch apply -i /var/run/ceph/cephadm_cluster.yml
   changed_when: true
   become: true
-
-- name: Install ceph cli on mon hosts
-  command:
-    cmd: "cephadm install ceph"
-  become: true
-  changed_when: true
-  when: cephadm_install_ceph_cli
