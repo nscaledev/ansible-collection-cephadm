@@ -61,7 +61,7 @@ All Ceph hosts must be in the `ceph` group.
     * `cephadm_image`: If set - cephadm will use this image
     * `cephadm_haproxy_image`: If set - cephadm will use this image for HAProxy in the ingress service
     * `cephadm_keepalived_image`: If set - cephadm will use this image for Keepalived in the ingress service
-    * `cephadm_install_ceph_cli`: If enabled - the `ceph-common` package (ceph cli) will be installed on the hosts in the `mons` group. Follows `cephadm_package_update`. (default: true)
+    * `cephadm_install_ceph_cli`: If enabled - the `ceph-common` package (ceph cli) will be installed on the hosts in the `mons` group. Follows `cephadm_package_update`. On EL hosts, `epel-release` is installed first unless `cephadm_custom_repos` is true. (default: true)
     * `cephadm_ssh_public_key`: Location where ssh public key used by cephadm will be saved (default: /etc/ceph/cephadm.pub)
     * `cephadm_ssh_private_key`: Location where ssh private key used by cephadm will be saved (default: /etc/ceph/cephadm.id)
     * `cephadm_ssh_user`: Pre-existing user name that should be used for bootstrapping the cluster. User must have passwordless sudo enabled. Since 1.4.0 (default: `ansible_user`)
