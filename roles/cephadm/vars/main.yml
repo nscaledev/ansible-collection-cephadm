@@ -9,3 +9,5 @@ cephadm_ceph_releases:
   - tentacle
 cephadm_apt_key_url: "https://download.ceph.com/keys/release.asc"
 cephadm_apt_key_path: "/usr/local/share/keyrings/ceph.asc"
+# The file name that apt_repository derives from the point release repository URL.
+cephadm_apt_version_repo_file: "download_ceph_com_debian_{{ cephadm_ceph_version | regex_replace('[^a-zA-Z0-9]+', '_') }}.list"

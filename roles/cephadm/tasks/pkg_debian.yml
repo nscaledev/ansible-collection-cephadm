@@ -26,13 +26,46 @@
   when: not cephadm_custom_repos | bool
   become: true
 
+# With cephadm_ceph_version set, the release repository of
+# cephadm_ceph_release is absent too, and the point release repository below
+# replaces it.
 - name: Ensure Ceph repositories are defined
   apt_repository:
     repo: "deb [signed-by={{ cephadm_apt_key_path }}] https://download.ceph.com/debian-{{ item }}/ {{ cephadm_apt_repo_dist }} main"
-    state: "{{ 'present' if item == cephadm_ceph_release else 'absent' }}"
+    state: "{{ 'present' if item == cephadm_ceph_release and cephadm_ceph_version | length == 0 else 'absent' }}"
   when: not cephadm_custom_repos | bool
   become: true
   loop: "{{ cephadm_ceph_releases }}"
+
+- name: Find Ceph point release repositories
+  find:
+    paths: /etc/apt/sources.list.d
+    patterns: "download_ceph_com_debian_[0-9]*.list"
+  register: cephadm_apt_version_repos
+  when: not cephadm_custom_repos | bool
+
+# A change of cephadm_ceph_version gives a new file name. Remove the files of
+# the other point releases, so that only one Ceph repository stays.
+- name: Remove Ceph point release repositories of other versions
+  file:
+    path: "{{ item.path }}"
+    state: absent
+  when:
+    - not cephadm_custom_repos | bool
+    - item.path | basename != cephadm_apt_version_repo_file
+  become: true
+  loop: "{{ cephadm_apt_version_repos.files | default([]) }}"
+  loop_control:
+    label: "{{ item.path }}"
+
+- name: Ensure Ceph point release repository is defined
+  apt_repository:
+    repo: "deb [signed-by={{ cephadm_apt_key_path }}] https://download.ceph.com/debian-{{ cephadm_ceph_version }}/ {{ cephadm_apt_repo_dist }} main"
+    state: present
+  when:
+    - not cephadm_custom_repos | bool
+    - cephadm_ceph_version | length > 0
+  become: true
 
 - name: Install cephadm package
   apt:

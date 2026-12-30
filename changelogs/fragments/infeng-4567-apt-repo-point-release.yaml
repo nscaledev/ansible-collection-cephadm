@@ -1,0 +1,3 @@
+---
+minor_changes:
+  - Add ``cephadm_ceph_version``. When it is set, the role adds the download.ceph.com APT repository of that point release, for example ``debian-20.2.5``, instead of the release repository ``debian-<cephadm_ceph_release>``. The release repository holds only the latest point release, so the ``cephadm`` and ``ceph-common`` packages can be newer than the cluster daemons. The role removes the release repository and the repositories of other point releases.

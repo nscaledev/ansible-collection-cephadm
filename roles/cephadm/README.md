@@ -47,6 +47,7 @@ All Ceph hosts must be in the `ceph` group.
 
 * General
   * `cephadm_ceph_release`: Ceph release to deploy (default: squid)
+  * `cephadm_ceph_version`: Ceph point release of the APT repository, for example `20.2.5`. When it is set, the role adds `https://download.ceph.com/debian-<version>/` instead of `debian-<cephadm_ceph_release>`, and removes the release repository and the repositories of other point releases. Set it to the version of `cephadm_image`, so that `cephadm` and `ceph-common` match the cluster daemons. It has no effect when `cephadm_custom_repos` is true, or on EL hosts. (default: empty - the release repository, which holds only the latest point release)
   * `cephadm_container_engine`: Whether to use docker_login or podman_login (default: docker)
   * `cephadm_fsid`: FSID to use for cluster (default: empty - cephadm will generate FSID)
   * `cephadm_recreate`: If existing cluster should be destroyed and recreated (default: false)
