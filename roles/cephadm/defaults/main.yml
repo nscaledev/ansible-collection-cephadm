@@ -1,5 +1,9 @@
 ---
 cephadm_ceph_release: squid
+# Ceph point release of the APT repository, for example 20.2.5. Empty uses the
+# release repository of cephadm_ceph_release, which holds only the latest point
+# release.
+cephadm_ceph_version: ""
 cephadm_skip_prechecks: false
 # FSID
 cephadm_fsid: ""
